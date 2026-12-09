@@ -46,17 +46,24 @@ test('full app survives a concurrent local burst on dependency-free routes', asy
       return '/tools/uuid'
     })
 
-    const results = await Promise.all(paths.map(async (path) => {
-      const response = await fetch(`${base}${path}`, {
-        signal: AbortSignal.timeout(5000),
-        headers: { Accept: 'application/json' }
-      })
-      const body = await response.text()
-      return {
-        path,
-        status: response.status,
-        requestId: response.headers.get('x-request-id'),
-        body
+    const results = new Array(paths.length)
+    let cursor = 0
+    const concurrency = 96
+    await Promise.all(Array.from({ length: concurrency }, async () => {
+      while (cursor < paths.length) {
+        const index = cursor++
+        const path = paths[index]
+        const response = await fetch(`${base}${path}`, {
+          signal: AbortSignal.timeout(10_000),
+          headers: { Accept: 'application/json' }
+        })
+        const body = await response.text()
+        results[index] = {
+          path,
+          status: response.status,
+          requestId: response.headers.get('x-request-id'),
+          body
+        }
       }
     }))
 

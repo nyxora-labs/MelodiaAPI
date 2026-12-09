@@ -1,12 +1,14 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs/promises')
+const os = require('node:os')
+const path = require('node:path')
 const { once } = require('node:events')
 const { Readable } = require('node:stream')
 const { createJobStorage } = require('../src/lib/jobStorage')
 
 test('private S3 storage commits bytes, reads via gateway and deletes without exposing a bucket URL', async t => {
-  const root = await fs.mkdtemp('/tmp/melodia-s3-test-')
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'melodia-s3-test-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const objects = new Map()
   const client = { async send(command) {

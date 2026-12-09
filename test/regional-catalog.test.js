@@ -9,7 +9,6 @@ const {approved}=require('../src/lib/commercialPolicy')
 const {openapiDocument}=require('../src/lib/v1Contract')
 test('separate regional datasets load into real SQLite indexes and retain licenses',async t=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'melodia-regional-'))
- t.after(()=>fs.rm(root,{recursive:true,force:true}))
  const cities=path.join(root,'cities'),countries=path.join(root,'countries'),animeFile=path.join(root,'anime.jsonl'),geo=path.join(root,'geo.sqlite'),ani=path.join(root,'anime.sqlite')
  await fs.writeFile(cities,['123','Asunción','Asuncion','Asuncion','-25.3','-57.6','P','PPLC','PY','','01','','','','100000','','','America/Asuncion','2026-01-01'].join('\t')+'\n')
  await fs.writeFile(countries,['PY','PRY','600','PA','Paraguay','Asunción','406752','7000000','SA','.py','PYG','Guarani','595','','','es,gn','123','',''].join('\t')+'\n')
@@ -18,7 +17,7 @@ test('separate regional datasets load into real SQLite indexes and retain licens
  assert.equal(await main(['anime',ani,'anime='+animeFile]),1)
  const env={GEO_CATALOG_ENABLED:'1',GEO_CATALOG_DB:geo,ANIME_INDEX_ENABLED:'1',ANIME_INDEX_DB:ani,ANIME_DERIVED_DB_URL:'https://example.test/odbl.sqlite'}
  const c=createRegional({env})
- t.after(()=>c.close())
+ t.after(async()=>{c.close();await fs.rm(root,{recursive:true,force:true})})
  assert.equal(c.cities('asuncion',10).items[0].timezone,'America/Asuncion')
  assert.equal(c.city('123').item.license,'CC-BY-4.0')
  assert.equal(c.country('PY').item.currency,'PYG')
@@ -41,11 +40,12 @@ test('anime dataset cannot be commercially enabled without a derivative access U
 })
 async function animeIndex(t,lines){
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'melodia-anime-ids-'))
- t.after(()=>fs.rm(root,{recursive:true,force:true}))
+ const closers=[]
+ t.after(async()=>{for(const close of closers)close();await fs.rm(root,{recursive:true,force:true})})
  const file=path.join(root,'anime.jsonl'),db=path.join(root,'anime.sqlite')
  await fs.writeFile(file,[JSON.stringify({license:{name:'ODbL'}}),...lines.map(x=>JSON.stringify(x))].join('\n')+'\n')
  assert.equal(await main(['anime',db,'anime='+file]),lines.length)
- return db
+ return {db,track:fn=>closers.push(fn)}
 }
 function regional(db){return createRegional({env:{ANIME_INDEX_ENABLED:'1',ANIME_INDEX_DB:db,ANIME_DERIVED_DB_URL:'https://example.test/odbl.sqlite'}})}
 const idFixture=[
@@ -54,8 +54,9 @@ const idFixture=[
  {title:'86',sources:['https://anilist.co/anime/86000','https://myanimelist.net/anime/86']}
 ]
 test('anime offline search resolves exact external IDs by provider without cross-provider collisions',async t=>{
- const c=regional(await animeIndex(t,idFixture))
- t.after(()=>c.close())
+ const {db,track}=await animeIndex(t,idFixture)
+ const c=regional(db)
+ track(()=>c.close())
  const titles=q=>c.anime(q,10).items.map(x=>x.title)
  assert.deepEqual(titles('anilist:123'),['Example Anime'])
  assert.deepEqual(titles('mal:456'),['Example Anime'])
@@ -73,8 +74,9 @@ test('anime offline search resolves exact external IDs by provider without cross
  assert.equal(c.anime('anilist:123',10).license,'ODbL-1.0 + DbCL-1.0')
 })
 test('anime offline search rejects malformed provider-prefixed IDs and keeps text search for bare numbers',async t=>{
- const c=regional(await animeIndex(t,idFixture))
- t.after(()=>c.close())
+ const {db,track}=await animeIndex(t,idFixture)
+ const c=regional(db)
+ track(()=>c.close())
  for(const q of ['mal:abc','mal:0','anilist:','kitsu:01','anidb:1 2','anilist:1234567890123'])assert.throws(()=>c.anime(q,10),{statusCode:400},q)
  // bare number: ordinary title/alias search, no provider guess
  assert.deepEqual(c.anime('86',10).items.map(x=>x.title),['86'])
@@ -84,12 +86,12 @@ test('anime offline search rejects malformed provider-prefixed IDs and keeps tex
 })
 test('anime ID lookup on an index imported before ID tokens returns no hits instead of failing',async t=>{
  const {DatabaseSync}=require('node:sqlite')
- const db=await animeIndex(t,idFixture)
+ const {db,track}=await animeIndex(t,idFixture)
  const raw=new DatabaseSync(db)
  raw.exec("UPDATE records SET searchable=title||' '||ifnull((SELECT group_concat(value,' ') FROM json_each(records.data,'$.aliases')),''); INSERT INTO records_fts(records_fts) VALUES('rebuild')")
  raw.close()
  const c=regional(db)
- t.after(()=>c.close())
+ track(()=>c.close())
  assert.deepEqual(c.anime('mal:456',10).items,[])
  assert.deepEqual(c.anime('ejemplo',10).items.map(x=>x.title),['Example Anime'])
 })
@@ -101,8 +103,9 @@ test('external ID parser accepts only provider-prefixed IDs and canonical URLs',
  assert.throws(()=>externalId('mal:abc'),{statusCode:400})
 })
 test('/anime/offline-search route maps external ID queries to results and malformed IDs to 400',async t=>{
- const c=regional(await animeIndex(t,idFixture))
- t.after(()=>c.close())
+ const {db,track}=await animeIndex(t,idFixture)
+ const c=regional(db)
+ track(()=>c.close())
  const handlers=new Map()
  require('../src/api/search/regional-catalog')({get(p,h){handlers.set(p,h)}},c)
  const call=async q=>{const res={code:200,body:null,status(n){this.code=n;return this},json(v){this.body=v;return this}};await handlers.get('/anime/offline-search')({query:q},res);return res}

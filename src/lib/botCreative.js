@@ -32,7 +32,7 @@ async function brat(text,signal){
  const step=size*1.17,y=256-(lines.length-1)*step/2
  const svg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect width="512" height="512" fill="#8ACE00"/>'+lines.map((line,i)=>'<text x="256" y="'+(y+i*step)+'" text-anchor="middle" dominant-baseline="middle" font-family="Liberation Sans, sans-serif" font-size="'+size+'" fill="#111111">'+xml(line)+'</text>').join('')+'</svg>')
  try{
-  const buffer=await sharp(svg,{limitInputPixels:262144}).timeout({seconds:5}).png().toBuffer()
+  const buffer=await sharp(svg,{limitInputPixels:262144}).timeout({seconds:10}).png().toBuffer()
   signal?.throwIfAborted()
   return {buffer,mime:'image/png'}
  }catch(e){if(signal?.aborted)throw signal.reason;throw fail(422,'No se pudo renderizar el texto')}
