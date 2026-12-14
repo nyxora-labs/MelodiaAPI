@@ -22,6 +22,18 @@ MelodíaAPI organiza funciones de búsqueda, anime, música, imágenes y herrami
 > [!IMPORTANT]
 > Los proveedores externos cambian y algunas funciones requieren configuración propia. Comprueba `/api/status` antes de integrar una capacidad; una ruta documentada no implica que todos los proveedores estén disponibles en tu despliegue.
 
+## 🗂️ Explora el catálogo
+
+El catálogo actual reúne rutas de **anime**, **búsqueda**, **YouTube**, **descargas**, **imágenes**, **herramientas** y otras categorías. [`src/settings.json`](src/settings.json) contiene las entradas visibles; `/openapi.json` describe los contratos versionados de la instancia.
+
+| Si estás construyendo… | Empieza por… |
+| :--- | :--- |
+| Un comando de búsqueda para un bot | `GET /v1/search/youtube?q=…` |
+| Un comando de anime | La categoría Anime en `/reference`. |
+| Una función multimedia que tarda más | Los trabajos de `/v1/jobs` y el worker. |
+
+Las rutas externas dependen del proveedor. El estado de una categoría no reemplaza una comprobación real de la ruta que tu bot usará.
+
 ## 🚀 Ejecutar localmente
 
 **Requisitos:** Node.js 22.12+, npm y PostgreSQL 16. Redis 7 se usa para los workers. El servidor escucha por defecto en `127.0.0.1:4000`.
@@ -56,6 +68,20 @@ curl -H "Authorization: Bearer $MELODIA_API_KEY" \
 
 La ruta y la respuesta dependen de la capacidad activa. Explora `/reference` para parámetros y respuestas, y `/openapi.json` para importar el contrato. No publiques claves en URLs, issues o capturas.
 
+### Cómo leer la respuesta
+
+Una petición versionada devuelve un sobre JSON con `success`, `data` y `meta`. Cuando hay un error, devuelve `success: false` y un objeto `error`. Este es un **esquema ilustrativo**; los datos concretos dependen de la ruta:
+
+```json
+{
+  "success": true,
+  "data": "...",
+  "meta": { "requestId": "...", "creditsUsed": 0 }
+}
+```
+
+Conserva `requestId` cuando reportes un problema. El servicio puede responder `429` por límite de peticiones, `502` ante fallos de un proveedor o `503` si la capacidad no está disponible.
+
 ## 📦 Usar el SDK
 
 El paquete vive en [`packages/sdk`](packages/sdk/). Instálalo desde el repositorio en tu proyecto Node.js y señala tu instancia local:
@@ -76,6 +102,41 @@ console.log(videos);
 ```
 
 El SDK también ofrece `createJob`, `waitForJob` y `download` para resultados multimedia. [Ejemplo de trabajos y manejo de archivos](packages/sdk/README.md).
+
+## ⏳ Trabajos multimedia
+
+Una operación costosa puede crear un trabajo y devolver un ID. Consulta su estado con `waitForJob`; después descarga el resultado desde un enlace firmado:
+
+```js
+const job = await api.createJob("youtube-audio", { url: "https://example.com/video" });
+const result = await api.waitForJob(job.id);
+const response = await api.download(result.fileUrl);
+```
+
+El ejemplo muestra el flujo del [SDK](packages/sdk/README.md); usa una URL y una capacidad admitidas en tu instancia. El enlace firmado no necesita tu clave de API. Los trabajos requieren worker y servicios configurados.
+
+## 🧯 Diagnóstico rápido
+
+<details>
+<summary><strong>El servidor no está listo</strong></summary>
+
+Comprueba PostgreSQL, `DATABASE_URL` y `GET /readyz`. Si usas trabajos, revisa Redis y el proceso worker.
+
+</details>
+
+<details>
+<summary><strong>La API responde 401 o 403</strong></summary>
+
+Revisa `API_AUTH_MODE`, la clave del proyecto y el encabezado `Authorization: Bearer …`. No incluyas la clave en la URL.
+
+</details>
+
+<details>
+<summary><strong>Una ruta externa falla</strong></summary>
+
+Consulta `/api/status`, identifica el proveedor afectado y guarda el `requestId`. Una integración puede fallar aunque el servidor principal esté sano.
+
+</details>
 
 ## 🧭 Documentación
 
