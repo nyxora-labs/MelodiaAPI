@@ -1,24 +1,34 @@
-<p align="center"><img src="assets/readme-hero.svg" alt="MelodíaAPI — API para bots y aplicaciones" width="100%"></p>
+<p align="center"><img src="assets/readme-hero.svg" width="100%" alt="MelodíaAPI: de una consulta del bot a una respuesta de API"></p>
+
 <div align="center">
-<a href="https://github.com/nyxora-labs"><img alt="Part of Nyxora Labs" src="https://img.shields.io/badge/Part%20of-Nyxora%20Labs-33255d?style=flat-square&logo=github&logoColor=white"></a>
 
-# ◈ MelodíaAPI
+<h1>◈ MELODÍAAPI</h1>
 
-✳ ᴅᴇꜱᴄᴜʙʀᴇ · ɪɴᴛᴇɢʀᴀ · ᴄᴏɴꜱᴛʀᴜʏᴇ ✳
+<sub>✳ ᴅɪꜱᴄᴏᴠᴇʀ　/　ʀᴇǫᴜᴇꜱᴛ　/　ʙᴜɪʟᴅ ✳</sub>
 
-<p align="center"><img alt="Una API para tus comandos. / Busca. Integra. Construye." src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;size=19&amp;duration=2600&amp;pause=1000&amp;color=d19aca&amp;center=true&amp;vCenter=true&amp;width=520&amp;height=42&amp;lines=Una%20API%20para%20tus%20comandos.;Busca.%20Integra.%20Construye."></p>
+<h3>Una entrada para los comandos de tus bots.</h3>
 
-Catálogo de rutas · OpenAPI · claves por proyecto · SDK · trabajos multimedia
+<p><img alt="Descubre rutas. Conecta tus bots. Construye." src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1000&color=D19ACA&center=true&vCenter=true&width=530&height=42&lines=Descubre+rutas.;Conecta+tus+bots.;Construye."></p>
 
-[Primer uso](#-ejecutar-localmente) · [Consultar la API](#-primera-petición) · [SDK](#-usar-el-sdk) · [Referencia](#-documentación)
-<p align="center"><img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-%E2%89%A522.12-366a53?style=flat-square&logo=node.js&logoColor=white"> <img alt="OpenAPI 3.1" src="https://img.shields.io/badge/OpenAPI-3.1-6c64be?style=flat-square"> <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-79639e?style=flat-square"></p>
+<p>Búsqueda, anime y herramientas multimedia detrás de rutas versionadas, una referencia interactiva y un SDK.</p>
+
+<p><img alt="Node.js 22.12 o superior" src="https://img.shields.io/badge/Node.js-22.12%2B-b384a8?style=for-the-badge"> <img alt="OpenAPI 3.1" src="https://img.shields.io/badge/OpenAPI-3.1-7a6dbb?style=for-the-badge"> <img alt="Licencia MIT" src="https://img.shields.io/badge/license-MIT-c48c6c?style=for-the-badge"></p>
+
+<a href="#catalogo">EXPLORAR ↓</a>　·　<a href="#instalar">INSTALAR ↓</a>　·　<a href="#peticion">HACER UNA PETICIÓN ↓</a>　·　<a href="#sdk">SDK ↓</a>
+
+<sub><a href="https://github.com/nyxora-labs">Part of Nyxora Labs</a></sub>
+
 </div>
 
-## 🎛️ Tu bot hace una pregunta. MelodíaAPI organiza la respuesta.
+## 00 — De una idea a una respuesta
 
 Una misma instancia te permite descubrir capacidades, consultar rutas versionadas y manejar trabajos de audio o imagen. La referencia interactiva de **tu propia instalación** está en `/reference`; `/openapi.json` expone el contrato para importar en otras herramientas.
 
-```text
+| `01` DESCUBRE | `02` CONSULTA | `03` INTEGRA |
+| :-- | :-- | :-- |
+| Abre `/reference` para ver rutas y parámetros. | Envía `GET /v1/search/youtube?q=mi%20cancion` con tu clave. | Usa `data` y `requestId` en tu aplicación. |
+
+```http
 GET /v1/search/youtube?q=mi%20cancion
 Authorization: Bearer <tu-clave>
 ```
@@ -26,7 +36,7 @@ Authorization: Bearer <tu-clave>
 > [!TIP]
 > Para empezar, revisá el estado en `/api/status`, elegí una ruta en `/reference` y recién entonces integrala en tu bot. El proveedor configurado determina qué datos devuelve.
 
-## ✨ Para qué sirve
+## ✳ Qué podés construir
 
 MelodíaAPI organiza funciones de búsqueda, anime, música, imágenes y herramientas multimedia para desarrolladores de bots y aplicaciones. El catálogo está en [`src/settings.json`](src/settings.json); las rutas versionadas se documentan en `/reference` y `/openapi.json` de tu instancia.
 
@@ -37,7 +47,8 @@ MelodíaAPI organiza funciones de búsqueda, anime, música, imágenes y herrami
 > [!IMPORTANT]
 > Los proveedores externos cambian y algunas funciones requieren configuración propia. Comprueba `/api/status` antes de integrar una capacidad; una ruta documentada no implica que todos los proveedores estén disponibles en tu despliegue.
 
-## 🗂️ Explora el catálogo
+<a id="catalogo"></a>
+## 01 — Explora el catálogo
 
 El catálogo actual reúne rutas de **anime**, **búsqueda**, **YouTube**, **descargas**, **imágenes**, **herramientas** y otras categorías. [`src/settings.json`](src/settings.json) contiene las entradas visibles; `/openapi.json` describe los contratos versionados de la instancia.
 
@@ -49,7 +60,8 @@ El catálogo actual reúne rutas de **anime**, **búsqueda**, **YouTube**, **des
 
 Las rutas externas dependen del proveedor. El estado de una categoría no reemplaza una comprobación real de la ruta que tu bot usará.
 
-## 🚀 Ejecutar localmente
+<a id="instalar"></a>
+## 02 — Ejecutar localmente
 
 **Requisitos:** Node.js 22.12+, npm y PostgreSQL 16. Redis 7 se usa para los workers. El servidor escucha por defecto en `127.0.0.1:4000`.
 
@@ -72,7 +84,8 @@ curl http://127.0.0.1:4000/api/status
 
 Para trabajos en segundo plano, configura Redis y ejecuta `JOBS_ENABLED=1 npm run worker` en otra terminal. La [guía de despliegue](docs/deployment.md) cubre configuración de producción y recuperación.
 
-## 🔑 Primera petición
+<a id="peticion"></a>
+## 03 — Primera petición
 
 Con `API_AUTH_MODE=required` (valor del archivo de ejemplo), necesitas una clave válida. En una instancia local con `WEB_REGISTRATION=1`, crea una cuenta en `/register`, inicia sesión en `/login` y crea la clave desde la sesión mediante `POST /me/api-keys` (con una etiqueta en `label`). El secreto `apiKey` se muestra **una sola vez**: guárdalo fuera del repositorio y asígnalo a `MELODIA_API_KEY` en tu entorno.
 
@@ -99,7 +112,8 @@ Una petición versionada devuelve un sobre JSON con `success`, `data` y `meta`. 
 
 Conserva `requestId` cuando reportes un problema. El servicio puede responder `429` por límite de peticiones, `502` ante fallos de un proveedor o `503` si la capacidad no está disponible.
 
-## 📦 Usar el SDK
+<a id="sdk"></a>
+## 04 — Usar el SDK
 
 El paquete vive en [`packages/sdk`](packages/sdk/). Instálalo desde el repositorio en tu proyecto Node.js y señala tu instancia local:
 
@@ -120,7 +134,7 @@ console.log(videos);
 
 El SDK también ofrece `createJob`, `waitForJob` y `download` para resultados multimedia. [Ejemplo de trabajos y manejo de archivos](packages/sdk/README.md).
 
-## ⏳ Trabajos multimedia
+## 05 — Trabajos multimedia
 
 Una operación costosa puede crear un trabajo y devolver un ID. Consulta su estado con `waitForJob`; después descarga el resultado desde un enlace firmado:
 
@@ -132,7 +146,7 @@ const response = await api.download(result.fileUrl);
 
 El ejemplo muestra el flujo del [SDK](packages/sdk/README.md); usa una URL y una capacidad admitidas en tu instancia. El enlace firmado no necesita tu clave de API. Los trabajos requieren worker y servicios configurados.
 
-## 🧯 Diagnóstico rápido
+## 06 — Diagnóstico rápido
 
 <details>
 <summary><strong>El servidor no está listo</strong></summary>
@@ -155,11 +169,11 @@ Consulta `/api/status`, identifica el proveedor afectado y guarda el `requestId`
 
 </details>
 
-## 🔧 Para quienes contribuyen
+## 07 — Para quienes contribuyen
 
 El catálogo editable vive en [`src/settings.json`](src/settings.json); el contrato de rutas en [SPEC-api-contract.md](SPEC-api-contract.md). Podés ejecutar `npm run check` y `npm test` antes de abrir un PR. Incluí la ruta, la respuesta esperada, el código HTTP observado y un `requestId` sin secretos.
 
-## 🧭 Documentación
+## 08 — Documentación
 
 Referencia interactiva: `/reference` en tu instancia · [SDK](packages/sdk/README.md) · [Contrato de rutas](SPEC-api-contract.md) · [Mapa de capacidades](CAPABILITY-MAP.md) · [Configuración](.env.example) · [Issues](https://github.com/nyxora-labs/MelodiaAPI/issues)
 
