@@ -14,6 +14,18 @@ Catálogo de rutas · OpenAPI · claves por proyecto · SDK · trabajos multimed
 <p align="center"><img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-%E2%89%A522.12-366a53?style=flat-square&logo=node.js&logoColor=white"> <img alt="OpenAPI 3.1" src="https://img.shields.io/badge/OpenAPI-3.1-6c64be?style=flat-square"> <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-79639e?style=flat-square"></p>
 </div>
 
+## 🎛️ Tu bot hace una pregunta. MelodíaAPI organiza la respuesta.
+
+Una misma instancia te permite descubrir capacidades, consultar rutas versionadas y manejar trabajos de audio o imagen. La referencia interactiva de **tu propia instalación** está en `/reference`; `/openapi.json` expone el contrato para importar en otras herramientas.
+
+```text
+GET /v1/search/youtube?q=mi%20cancion
+Authorization: Bearer <tu-clave>
+```
+
+> [!TIP]
+> Para empezar, revisá el estado en `/api/status`, elegí una ruta en `/reference` y recién entonces integrala en tu bot. El proveedor configurado determina qué datos devuelve.
+
 ## ✨ Para qué sirve
 
 MelodíaAPI organiza funciones de búsqueda, anime, música, imágenes y herramientas multimedia para desarrolladores de bots y aplicaciones. El catálogo está en [`src/settings.json`](src/settings.json); las rutas versionadas se documentan en `/reference` y `/openapi.json` de tu instancia.
@@ -142,6 +154,10 @@ Revisa `API_AUTH_MODE`, la clave del proyecto y el encabezado `Authorization: Be
 Consulta `/api/status`, identifica el proveedor afectado y guarda el `requestId`. Una integración puede fallar aunque el servidor principal esté sano.
 
 </details>
+
+## 🔧 Para quienes contribuyen
+
+El catálogo editable vive en [`src/settings.json`](src/settings.json); el contrato de rutas en [SPEC-api-contract.md](SPEC-api-contract.md). Podés ejecutar `npm run check` y `npm test` antes de abrir un PR. Incluí la ruta, la respuesta esperada, el código HTTP observado y un `requestId` sin secretos.
 
 ## 🧭 Documentación
 
