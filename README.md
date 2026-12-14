@@ -1,63 +1,84 @@
-<p align="center"><img src="assets/readme-hero.svg" alt="MelodíaAPI — un punto de integración" width="100%"></p>
+<p align="center"><img src="assets/readme-hero.svg" alt="MelodíaAPI — API para bots y aplicaciones" width="100%"></p>
 <div align="center">
-<a href="https://github.com/nyxora-labs"><img src="https://img.shields.io/badge/Part%20of-Nyxora%20Labs-33255d?style=flat-square&logo=github&logoColor=white" alt="Part of Nyxora Labs"></a>
+<a href="https://github.com/nyxora-labs"><img alt="Part of Nyxora Labs" src="https://img.shields.io/badge/Part%20of-Nyxora%20Labs-33255d?style=flat-square&logo=github&logoColor=white"></a>
 
 # ◈ MelodíaAPI
 
-**Una entrada para muchas posibilidades.**
+**De una idea de comando a una integración utilizable.**
 
-API para integrar funciones de proveedores en bots y aplicaciones.
+Catálogo de rutas · OpenAPI · claves por proyecto · SDK · trabajos multimedia
 
-[Conocerla](#-lo-que-conecta)　·　[Iniciar](#-inicio-rápido)　·　[SDK](packages/sdk/README.md)　·　[Contrato](SPEC-api-contract.md)
+[Primer uso](#-ejecutar-localmente) · [Consultar la API](#-primera-petición) · [SDK](#-usar-el-sdk) · [Referencia](#-documentación)
 </div>
 
----
+## ✨ Para qué sirve
 
-## ✦ Lo que conecta
+MelodíaAPI organiza funciones de búsqueda, anime, música, imágenes y herramientas multimedia para desarrolladores de bots y aplicaciones. El catálogo está en [`src/settings.json`](src/settings.json); las rutas versionadas se documentan en `/reference` y `/openapi.json` de tu instancia.
 
-MelodíaAPI organiza endpoints, un SDK y trabajos en segundo plano para que un bot pueda incorporar funciones sin repetir la integración de cada proveedor.
-
-| Explorar | Integrar | Procesar |
+| Consultar | Desarrollar | Procesar |
 | :--- | :--- | :--- |
-| Rutas versionadas y esquema OpenAPI 3.1. | Proyectos, claves, permisos y un SDK local. | OCR, capturas, texto a voz y audio mediante trabajos asíncronos. |
+| Buscar capacidades y rutas disponibles. | Consumir `/v1` con una clave y el SDK. | Enviar trabajos asíncronos de OCR, captura, audio o texto a voz. |
 
-> **Capacidades variables** · Cada proveedor puede cambiar o dejar de responder. Consulta `/api/status` para conocer qué está disponible en tu instancia.
+> [!IMPORTANT]
+> Los proveedores externos cambian y algunas funciones requieren configuración propia. Comprueba `/api/status` antes de integrar una capacidad; una ruta documentada no implica que todos los proveedores estén disponibles en tu despliegue.
 
+## 🚀 Ejecutar localmente
 
-## 🚀 Inicio rápido
-
-**Requisitos:** Node.js 22.12+, PostgreSQL 16 y npm. Redis 7 es necesario si vas a ejecutar workers.
+**Requisitos:** Node.js 22.12+, npm y PostgreSQL 16. Redis 7 se usa para los workers. El servidor escucha por defecto en `127.0.0.1:4000`.
 
 ```bash
+git clone https://github.com/nyxora-labs/MelodiaAPI.git
+cd MelodiaAPI
 npm ci
 cp .env.example .env
-# Configura DATABASE_URL
+# Configura DATABASE_URL y los secretos requeridos en .env
 npm run migrate
 npm start
 ```
 
-Para activar los trabajos en segundo plano, configura Redis y arranca el worker en otra terminal:
+En otra terminal:
 
 ```bash
-JOBS_ENABLED=1 npm run worker
+curl http://127.0.0.1:4000/healthz
+curl http://127.0.0.1:4000/api/status
 ```
 
-En tu instancia local, abre la ruta `/reference` para explorar los endpoints o `/openapi.json` para importar el contrato en tu herramienta favorita. La URL base depende de tu configuración.
+Para trabajos en segundo plano, configura Redis y ejecuta `JOBS_ENABLED=1 npm run worker` en otra terminal. La [guía de despliegue](docs/deployment.md) cubre configuración de producción y recuperación.
 
-## ◈ Autenticación y consumo
+## 🔑 Primera petición
 
-Envía la clave de API en el encabezado:
+Con `API_AUTH_MODE=required` (valor del archivo de ejemplo), presenta una clave válida en el encabezado. Sustituye los valores por los de tu instancia:
 
-```http
-Authorization: Bearer <tu-clave>
+```bash
+curl -H "Authorization: Bearer $MELODIA_API_KEY" \
+  "http://127.0.0.1:4000/v1/search/youtube?q=mi%20cancion"
 ```
 
-No incluyas claves en URLs, capturas, issues ni registros públicos. Las rutas de estado son `/healthz`, `/livez` y `/readyz`; `/api/status` informa las capacidades disponibles.
+La ruta y la respuesta dependen de la capacidad activa. Explora `/reference` para parámetros y respuestas, y `/openapi.json` para importar el contrato. No publiques claves en URLs, issues o capturas.
 
-## ↗ Para seguir
+## 📦 Usar el SDK
 
-[SDK y ejemplos](packages/sdk/README.md) · [Contrato de API](SPEC-api-contract.md) · [Mapa de capacidades](CAPABILITY-MAP.md) · [Despliegue](docs/deployment.md) · [Issues](https://github.com/nyxora-labs/MelodiaAPI/issues)
+El paquete vive en [`packages/sdk`](packages/sdk/). Instálalo desde el repositorio en tu proyecto Node.js y señala tu instancia local:
 
-En la instancia local, `/reference` abre la referencia interactiva y `/openapi.json` entrega el esquema. Abre un issue con los pasos para reproducir un problema; no compartas claves ni tokens.
+```bash
+npm install /ruta/a/MelodiaAPI/packages/sdk
+```
 
-<sub>Consulta la <a href="LICENSE">licencia</a> antes de usar o redistribuir el proyecto.</sub>
+```js
+import { MelodiaClient } from "@melodiabl/sdk";
+
+const api = new MelodiaClient({
+  apiKey: process.env.MELODIA_API_KEY,
+  baseUrl: "http://127.0.0.1:4000",
+});
+const videos = await api.get("/v1/search/youtube", { q: "mi canción" });
+console.log(videos);
+```
+
+El SDK también ofrece `createJob`, `waitForJob` y `download` para resultados multimedia. [Ejemplo de trabajos y manejo de archivos](packages/sdk/README.md).
+
+## 🧭 Documentación
+
+[Referencia interactiva: `/reference`](docs/deployment.md) · [SDK](packages/sdk/README.md) · [Contrato de rutas](SPEC-api-contract.md) · [Mapa de capacidades](CAPABILITY-MAP.md) · [Configuración](.env.example) · [Issues](https://github.com/nyxora-labs/MelodiaAPI/issues)
+
+Para un problema reproducible, incluye la ruta, el estado HTTP y los pasos, sin claves ni datos personales. [Licencia MIT](LICENSE).
