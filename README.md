@@ -8,7 +8,7 @@
 
 ### Una API para integrar servicios desde bots y aplicaciones.
 
-[Inicio rápido](#-inicio-rápido) · [Referencia interactiva](/reference) · [OpenAPI](/openapi.json) · [Despliegue](docs/deployment.md)
+[Inicio rápido](#-inicio-rápido) · [SDK](packages/sdk/README.md) · [Despliegue](docs/deployment.md) · [Especificación de API](SPEC-api-contract.md)
 
 </div>
 
@@ -44,7 +44,7 @@ Para activar los trabajos en segundo plano, configura Redis y arranca el worker 
 JOBS_ENABLED=1 npm run worker
 ```
 
-Abre `/reference` para explorar los endpoints o `/openapi.json` para importar el contrato en tu herramienta favorita. La URL base depende de tu configuración local.
+En tu instancia local, abre la ruta `/reference` para explorar los endpoints o `/openapi.json` para importar el contrato en tu herramienta favorita. La URL base depende de tu configuración.
 
 ## ◈ Autenticación y consumo
 
