@@ -1,7 +1,6 @@
-<p align="center"><img src="assets/readme-request.svg" width="100%" alt="Una petición de búsqueda y una respuesta JSON de MelodíaAPI"></p>
+<p align="center"><img src="assets/readme-cover.webp" width="100%" alt="Una petición de búsqueda y una respuesta JSON de MelodíaAPI"></p>
 <div align="center">
-<h1>♫ MelodíaAPI</h1>
-<p><strong>Una petición desde tu bot. Una respuesta que podés usar.</strong></p>
+
 <p>API multiproveedor con rutas versionadas, referencia interactiva y SDK para bots y aplicaciones.</p>
 <p><img src="https://img.shields.io/badge/Node.js-22.12%2B-b384a8?style=flat-square" alt="Node.js 22.12+"> <img src="https://img.shields.io/badge/OpenAPI-3.1-7a6dbb?style=flat-square" alt="OpenAPI 3.1"> <img src="https://img.shields.io/badge/license-MIT-c48c6c?style=flat-square" alt="MIT"></p>
 <p><a href="#catalogo">Rutas</a> · <a href="#instalar">Instalar</a> · <a href="#peticion">Primera petición</a> · <a href="#sdk">SDK</a></p>
@@ -9,7 +8,6 @@
 </div>
 
 ---
-
 
 ```http
 GET /v1/search/youtube?q=mi%20cancion
