@@ -1,30 +1,28 @@
+<p align="center"><img src="assets/readme-hero.svg" alt="MelodíaAPI — un punto de integración" width="100%"></p>
 <div align="center">
+<a href="https://github.com/nyxora-labs"><img src="https://img.shields.io/badge/Part%20of-Nyxora%20Labs-33255d?style=flat-square&logo=github&logoColor=white" alt="Part of Nyxora Labs"></a>
 
-<img src="assets/readme-hero.svg" alt="MelodíaAPI — una API para integrar servicios" width="100%">
+# ◈ MelodíaAPI
 
-<a href="https://github.com/nyxora-labs"><img src="https://img.shields.io/badge/PART%20OF-NYXORA%20LABS-34285c?style=for-the-badge&logo=github&logoColor=c7b9ff" alt="Part of Nyxora Labs"></a>
+**Una entrada para muchas posibilidades.**
 
-# ✦ MelodíaAPI
+API para integrar funciones de proveedores en bots y aplicaciones.
 
-### Una API para integrar servicios desde bots y aplicaciones.
-
-[Inicio rápido](#-inicio-rápido) · [SDK](packages/sdk/README.md) · [Despliegue](docs/deployment.md) · [Especificación de API](SPEC-api-contract.md)
-
+[Conocerla](#-lo-que-conecta)　·　[Iniciar](#-inicio-rápido)　·　[SDK](packages/sdk/README.md)　·　[Contrato](SPEC-api-contract.md)
 </div>
 
 ---
 
-MelodíaAPI reúne endpoints, un SDK y trabajos en segundo plano para proyectos de bots y aplicaciones. Su objetivo es ofrecer una integración clara con distintos proveedores desde una sola API.
+## ✦ Lo que conecta
 
-> **Disponibilidad:** cada proveedor ofrece capacidades distintas y puede cambiar. Consulta `/api/status` antes de depender de una integración externa.
+MelodíaAPI organiza endpoints, un SDK y trabajos en segundo plano para que un bot pueda incorporar funciones sin repetir la integración de cada proveedor.
 
-## ◈ Qué incluye
+| Explorar | Integrar | Procesar |
+| :--- | :--- | :--- |
+| Rutas versionadas y esquema OpenAPI 3.1. | Proyectos, claves, permisos y un SDK local. | OCR, capturas, texto a voz y audio mediante trabajos asíncronos. |
 
-- Endpoints versionados bajo `/v1` y documentación OpenAPI 3.1.
-- Área para desarrolladores con proyectos, claves, permisos y consumo.
-- SDK local en `packages/sdk`.
-- Trabajos multimedia asíncronos para OCR, capturas, texto a voz y audio.
-- Estado de salud y capacidades para comprobar el servicio.
+> **Capacidades variables** · Cada proveedor puede cambiar o dejar de responder. Consulta `/api/status` para conocer qué está disponible en tu instancia.
+
 
 ## 🚀 Inicio rápido
 
@@ -56,19 +54,10 @@ Authorization: Bearer <tu-clave>
 
 No incluyas claves en URLs, capturas, issues ni registros públicos. Las rutas de estado son `/healthz`, `/livez` y `/readyz`; `/api/status` informa las capacidades disponibles.
 
-## 📚 Recursos
+## ↗ Para seguir
 
-- Rutas locales: `/reference` (referencia interactiva) · `/openapi.json` (esquema OpenAPI)
-- [SDK: ejemplos y tipos](packages/sdk/README.md)
-- [Despliegue, configuración y rollback](docs/deployment.md)
-- [Mapa de capacidades](CAPABILITY-MAP.md)
-- [Auditoría y evidencias](docs/audit-20261011.md)
-- [Especificación del contrato](SPEC-api-contract.md)
+[SDK y ejemplos](packages/sdk/README.md) · [Contrato de API](SPEC-api-contract.md) · [Mapa de capacidades](CAPABILITY-MAP.md) · [Despliegue](docs/deployment.md) · [Issues](https://github.com/nyxora-labs/MelodiaAPI/issues)
 
-## Contribuir
+En la instancia local, `/reference` abre la referencia interactiva y `/openapi.json` entrega el esquema. Abre un issue con los pasos para reproducir un problema; no compartas claves ni tokens.
 
-Abre un issue con el caso de uso o el problema, incluyendo pasos para reproducirlo. No publiques claves, tokens ni enlaces temporales de resultados.
-
-## Licencia
-
-Consulta [LICENSE](LICENSE) antes de usar o redistribuir el proyecto.
+<sub>Consulta la <a href="LICENSE">licencia</a> antes de usar o redistribuir el proyecto.</sub>
