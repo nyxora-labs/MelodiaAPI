@@ -4,11 +4,12 @@
 
 # ◈ MelodíaAPI
 
-**De una idea de comando a una integración utilizable.**
+<p align="center"><img alt="Una API para tus comandos. / Busca. Integra. Construye." src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;size=19&amp;duration=2600&amp;pause=1000&amp;color=d19aca&amp;center=true&amp;vCenter=true&amp;width=520&amp;height=42&amp;lines=Una%20API%20para%20tus%20comandos.;Busca.%20Integra.%20Construye."></p>
 
 Catálogo de rutas · OpenAPI · claves por proyecto · SDK · trabajos multimedia
 
 [Primer uso](#-ejecutar-localmente) · [Consultar la API](#-primera-petición) · [SDK](#-usar-el-sdk) · [Referencia](#-documentación)
+<p align="center"><img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-%E2%89%A522.12-366a53?style=flat-square&logo=node.js&logoColor=white"> <img alt="OpenAPI 3.1" src="https://img.shields.io/badge/OpenAPI-3.1-6c64be?style=flat-square"> <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-79639e?style=flat-square"></p>
 </div>
 
 ## ✨ Para qué sirve
