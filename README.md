@@ -4,6 +4,8 @@
 
 # ◈ MelodíaAPI
 
+✳ ᴅᴇꜱᴄᴜʙʀᴇ · ɪɴᴛᴇɢʀᴀ · ᴄᴏɴꜱᴛʀᴜʏᴇ ✳
+
 <p align="center"><img alt="Una API para tus comandos. / Busca. Integra. Construye." src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;size=19&amp;duration=2600&amp;pause=1000&amp;color=d19aca&amp;center=true&amp;vCenter=true&amp;width=520&amp;height=42&amp;lines=Una%20API%20para%20tus%20comandos.;Busca.%20Integra.%20Construye."></p>
 
 Catálogo de rutas · OpenAPI · claves por proyecto · SDK · trabajos multimedia
