@@ -62,7 +62,9 @@ Para trabajos en segundo plano, configura Redis y ejecuta `JOBS_ENABLED=1 npm ru
 
 ## 🔑 Primera petición
 
-Con `API_AUTH_MODE=required` (valor del archivo de ejemplo), presenta una clave válida en el encabezado. Sustituye los valores por los de tu instancia:
+Con `API_AUTH_MODE=required` (valor del archivo de ejemplo), necesitas una clave válida. En una instancia local con `WEB_REGISTRATION=1`, crea una cuenta en `/register`, inicia sesión en `/login` y crea la clave desde la sesión mediante `POST /me/api-keys` (con una etiqueta en `label`). El secreto `apiKey` se muestra **una sola vez**: guárdalo fuera del repositorio y asígnalo a `MELODIA_API_KEY` en tu entorno.
+
+Después haz la petición. Sustituye los valores por los de tu instancia:
 
 ```bash
 curl -H "Authorization: Bearer $MELODIA_API_KEY" \
