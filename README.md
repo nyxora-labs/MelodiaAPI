@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/readme-hero.svg" alt="MelodíaAPI — discover, connect, build" width="100%">
+
 <a href="https://github.com/nyxora-labs"><img src="https://img.shields.io/badge/PART%20OF-NYXORA%20LABS-34285c?style=for-the-badge&logo=github&logoColor=c7b9ff" alt="Part of Nyxora Labs"></a>
 
 # ✦ MelodíaAPI
