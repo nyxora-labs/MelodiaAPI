@@ -1,67 +1,41 @@
-<p align="center"><img src="assets/readme-hero.svg" width="100%" alt="MelodíaAPI: de una consulta del bot a una respuesta de API"></p>
-
+<p align="center"><img src="assets/readme-hero.svg" width="100%" alt="MelodíaAPI, rutas de búsqueda y multimedia para bots"></p>
 <div align="center">
-
-<h1>◈ MELODÍAAPI</h1>
-
-<sub>✳ ᴅɪꜱᴄᴏᴠᴇʀ　/　ʀᴇǫᴜᴇꜱᴛ　/　ʙᴜɪʟᴅ ✳</sub>
-
-<h3>Una entrada para los comandos de tus bots.</h3>
-
-<p><img alt="Descubre rutas. Conecta tus bots. Construye." src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1000&color=D19ACA&center=true&vCenter=true&width=530&height=42&lines=Descubre+rutas.;Conecta+tus+bots.;Construye."></p>
-
-<p>Búsqueda, anime y herramientas multimedia detrás de rutas versionadas, una referencia interactiva y un SDK.</p>
-
-<p><img alt="Node.js 22.12 o superior" src="https://img.shields.io/badge/Node.js-22.12%2B-b384a8?style=for-the-badge"> <img alt="OpenAPI 3.1" src="https://img.shields.io/badge/OpenAPI-3.1-7a6dbb?style=for-the-badge"> <img alt="Licencia MIT" src="https://img.shields.io/badge/license-MIT-c48c6c?style=for-the-badge"></p>
-
-<a href="#catalogo">EXPLORAR ↓</a>　·　<a href="#instalar">INSTALAR ↓</a>　·　<a href="#peticion">HACER UNA PETICIÓN ↓</a>　·　<a href="#sdk">SDK ↓</a>
-
+<h1>♫ MelodíaAPI</h1>
+<p><strong>Una petición desde tu bot. Una respuesta que podés usar.</strong></p>
+<p>API multiproveedor con rutas versionadas, referencia interactiva y SDK para bots y aplicaciones.</p>
+<p><img src="https://img.shields.io/badge/Node.js-22.12%2B-b384a8?style=flat-square" alt="Node.js 22.12+"> <img src="https://img.shields.io/badge/OpenAPI-3.1-7a6dbb?style=flat-square" alt="OpenAPI 3.1"> <img src="https://img.shields.io/badge/license-MIT-c48c6c?style=flat-square" alt="MIT"></p>
+<p><a href="#catalogo">Rutas</a> · <a href="#instalar">Instalar</a> · <a href="#peticion">Primera petición</a> · <a href="#sdk">SDK</a></p>
 <sub><a href="https://github.com/nyxora-labs">Part of Nyxora Labs</a></sub>
-
 </div>
 
-## 00 — De una idea a una respuesta
+---
 
-Una misma instancia te permite descubrir capacidades, consultar rutas versionadas y manejar trabajos de audio o imagen. La referencia interactiva de **tu propia instalación** está en `/reference`; `/openapi.json` expone el contrato para importar en otras herramientas.
-
-| `01` DESCUBRE | `02` CONSULTA | `03` INTEGRA |
-| :-- | :-- | :-- |
-| Abre `/reference` para ver rutas y parámetros. | Envía `GET /v1/search/youtube?q=mi%20cancion` con tu clave. | Usa `data` y `requestId` en tu aplicación. |
+<p align="center"><img src="assets/readme-request.svg" width="100%" alt="Ejemplo ilustrativo de una petición GET desde un bot y una respuesta JSON"></p>
 
 ```http
 GET /v1/search/youtube?q=mi%20cancion
 Authorization: Bearer <tu-clave>
 ```
 
-> [!TIP]
-> Para empezar, revisá el estado en `/api/status`, elegí una ruta en `/reference` y recién entonces integrala en tu bot. El proveedor configurado determina qué datos devuelve.
-
-## ✳ Qué podés construir
-
-MelodíaAPI organiza funciones de búsqueda, anime, música, imágenes y herramientas multimedia para desarrolladores de bots y aplicaciones. El catálogo está en [`src/settings.json`](src/settings.json); las rutas versionadas se documentan en `/reference` y `/openapi.json` de tu instancia.
-
-| Consultar | Desarrollar | Procesar |
-| :--- | :--- | :--- |
-| Buscar capacidades y rutas disponibles. | Consumir `/v1` con una clave y el SDK. | Enviar trabajos asíncronos de OCR, captura, audio o texto a voz. |
-
-> [!IMPORTANT]
-> Los proveedores externos cambian y algunas funciones requieren configuración propia. Comprueba `/api/status` antes de integrar una capacidad; una ruta documentada no implica que todos los proveedores estén disponibles en tu despliegue.
+La imagen muestra el recorrido de una petición; no es la respuesta exacta de un proveedor. Tu instancia publica el contrato en `/openapi.json` y una referencia interactiva en `/reference`.
 
 <a id="catalogo"></a>
-## 01 — Explora el catálogo
+## Encontrá la ruta para tu comando
 
-El catálogo actual reúne rutas de **anime**, **búsqueda**, **YouTube**, **descargas**, **imágenes**, **herramientas** y otras categorías. [`src/settings.json`](src/settings.json) contiene las entradas visibles; `/openapi.json` describe los contratos versionados de la instancia.
+| Querés construir… | Empezá por… |
+| :-- | :-- |
+| 🔎 Una búsqueda | `GET /v1/search/youtube?q=…` y la categoría Búsqueda en `/reference` |
+| 🎬 Un comando de anime | La categoría Anime en `/reference` |
+| 🎧 Una tarea multimedia | Los trabajos de `/v1/jobs` y el worker |
+| 🧩 Una integración propia | [El SDK](#sdk) y `/openapi.json` |
 
-| Si estás construyendo… | Empieza por… |
-| :--- | :--- |
-| Un comando de búsqueda para un bot | `GET /v1/search/youtube?q=…` |
-| Un comando de anime | La categoría Anime en `/reference`. |
-| Una función multimedia que tarda más | Los trabajos de `/v1/jobs` y el worker. |
+El catálogo visible vive en [`src/settings.json`](src/settings.json). Consultá `/api/status` para conocer el estado de tu instancia antes de integrar una ruta.
 
-Las rutas externas dependen del proveedor. El estado de una categoría no reemplaza una comprobación real de la ruta que tu bot usará.
+> [!IMPORTANT]
+> Las rutas externas dependen de proveedores que pueden cambiar o requerir configuración. Que una ruta aparezca documentada no garantiza que el proveedor esté disponible en tu despliegue.
 
 <a id="instalar"></a>
-## 02 — Ejecutar localmente
+## Ejecutar localmente
 
 **Requisitos:** Node.js 22.12+, npm y PostgreSQL 16. Redis 7 se usa para los workers. El servidor escucha por defecto en `127.0.0.1:4000`.
 
