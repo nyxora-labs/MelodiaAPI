@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/readme-hero.svg" width="100%" alt="MelodíaAPI, rutas de búsqueda y multimedia para bots"></p>
+<p align="center"><img src="assets/readme-request.svg" width="100%" alt="Una petición de búsqueda y una respuesta JSON de MelodíaAPI"></p>
 <div align="center">
 <h1>♫ MelodíaAPI</h1>
 <p><strong>Una petición desde tu bot. Una respuesta que podés usar.</strong></p>
@@ -10,7 +10,6 @@
 
 ---
 
-<p align="center"><img src="assets/readme-request.svg" width="100%" alt="Ejemplo ilustrativo de una petición GET desde un bot y una respuesta JSON"></p>
 
 ```http
 GET /v1/search/youtube?q=mi%20cancion
@@ -59,7 +58,7 @@ curl http://127.0.0.1:4000/api/status
 Para trabajos en segundo plano, configura Redis y ejecuta `JOBS_ENABLED=1 npm run worker` en otra terminal. La [guía de despliegue](docs/deployment.md) cubre configuración de producción y recuperación.
 
 <a id="peticion"></a>
-## 03 — Primera petición
+## Primera petición
 
 Con `API_AUTH_MODE=required` (valor del archivo de ejemplo), necesitas una clave válida. En una instancia local con `WEB_REGISTRATION=1`, crea una cuenta en `/register`, inicia sesión en `/login` y crea la clave desde la sesión mediante `POST /me/api-keys` (con una etiqueta en `label`). El secreto `apiKey` se muestra **una sola vez**: guárdalo fuera del repositorio y asígnalo a `MELODIA_API_KEY` en tu entorno.
 
@@ -87,7 +86,7 @@ Una petición versionada devuelve un sobre JSON con `success`, `data` y `meta`. 
 Conserva `requestId` cuando reportes un problema. El servicio puede responder `429` por límite de peticiones, `502` ante fallos de un proveedor o `503` si la capacidad no está disponible.
 
 <a id="sdk"></a>
-## 04 — Usar el SDK
+## Usar el SDK
 
 El paquete vive en [`packages/sdk`](packages/sdk/). Instálalo desde el repositorio en tu proyecto Node.js y señala tu instancia local:
 
@@ -108,7 +107,7 @@ console.log(videos);
 
 El SDK también ofrece `createJob`, `waitForJob` y `download` para resultados multimedia. [Ejemplo de trabajos y manejo de archivos](packages/sdk/README.md).
 
-## 05 — Trabajos multimedia
+## Trabajos multimedia
 
 Una operación costosa puede crear un trabajo y devolver un ID. Consulta su estado con `waitForJob`; después descarga el resultado desde un enlace firmado:
 
@@ -120,7 +119,7 @@ const response = await api.download(result.fileUrl);
 
 El ejemplo muestra el flujo del [SDK](packages/sdk/README.md); usa una URL y una capacidad admitidas en tu instancia. El enlace firmado no necesita tu clave de API. Los trabajos requieren worker y servicios configurados.
 
-## 06 — Diagnóstico rápido
+## Diagnóstico rápido
 
 <details>
 <summary><strong>El servidor no está listo</strong></summary>
@@ -143,11 +142,11 @@ Consulta `/api/status`, identifica el proveedor afectado y guarda el `requestId`
 
 </details>
 
-## 07 — Para quienes contribuyen
+## Para quienes contribuyen
 
 El catálogo editable vive en [`src/settings.json`](src/settings.json); el contrato de rutas en [SPEC-api-contract.md](SPEC-api-contract.md). Podés ejecutar `npm run check` y `npm test` antes de abrir un PR. Incluí la ruta, la respuesta esperada, el código HTTP observado y un `requestId` sin secretos.
 
-## 08 — Documentación
+## Documentación
 
 Referencia interactiva: `/reference` en tu instancia · [SDK](packages/sdk/README.md) · [Contrato de rutas](SPEC-api-contract.md) · [Mapa de capacidades](CAPABILITY-MAP.md) · [Configuración](.env.example) · [Issues](https://github.com/nyxora-labs/MelodiaAPI/issues)
 
