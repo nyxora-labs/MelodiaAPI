@@ -58,7 +58,7 @@ No incluyas claves en URLs, capturas, issues ni registros públicos. Las rutas d
 
 ## 📚 Recursos
 
-- [Referencia interactiva](/reference) · [Esquema OpenAPI](/openapi.json)
+- Rutas locales: `/reference` (referencia interactiva) · `/openapi.json` (esquema OpenAPI)
 - [SDK: ejemplos y tipos](packages/sdk/README.md)
 - [Despliegue, configuración y rollback](docs/deployment.md)
 - [Mapa de capacidades](CAPABILITY-MAP.md)
