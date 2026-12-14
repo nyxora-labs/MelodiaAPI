@@ -79,6 +79,6 @@ El SDK también ofrece `createJob`, `waitForJob` y `download` para resultados mu
 
 ## 🧭 Documentación
 
-[Referencia interactiva: `/reference`](docs/deployment.md) · [SDK](packages/sdk/README.md) · [Contrato de rutas](SPEC-api-contract.md) · [Mapa de capacidades](CAPABILITY-MAP.md) · [Configuración](.env.example) · [Issues](https://github.com/nyxora-labs/MelodiaAPI/issues)
+Referencia interactiva: `/reference` en tu instancia · [SDK](packages/sdk/README.md) · [Contrato de rutas](SPEC-api-contract.md) · [Mapa de capacidades](CAPABILITY-MAP.md) · [Configuración](.env.example) · [Issues](https://github.com/nyxora-labs/MelodiaAPI/issues)
 
 Para un problema reproducible, incluye la ruta, el estado HTTP y los pasos, sin claves ni datos personales. [Licencia MIT](LICENSE).
